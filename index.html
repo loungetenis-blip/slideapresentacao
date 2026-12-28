@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta: Site Catálogo & Automação WhatsApp para Loja de Roupas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior discreta de controle -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name" contenteditable="true" title="Clique para editar o nome da loja">ATELIER &amp; MODA</span>
+      <span class="brand-tag">Proposta Interativa</span>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="btn-menu" class="icon-btn" title="Ver todos os slides (M)" aria-label="Menu de slides">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Slides</span>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" title="Tela Cheia (F)" aria-label="Tela cheia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu rápido de slides (overlay) -->
+  <aside id="slide-drawer" class="slide-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Navegar pelos Slides</h3>
+      <button id="btn-close-drawer" class="icon-btn" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav id="drawer-list" class="drawer-list"></nav>
+  </aside>
+
+  <!-- Container Principal do Deck -->
+  <main id="deck" class="deck">
+
+    <!-- ==================== SLIDE 1: CAPA ==================== -->
+    <section class="slide active" data-title="1. Capa & Visão Geral">
+      <div class="slide-inner cover-layout">
+        <div class="cover-content">
+          <div class="pill-badge fade-up">
+            <span class="pulse-green"></span>
+            Projeto Exclusivo de Vendas &amp; Automação
+          </div>
+          <h1 class="display-title fade-up delay-1">
+            Sua Loja Vendendo no <span class="gold-italic">Piloto Automático</span> pelo WhatsApp
+          </h1>
+          <p class="lead-text fade-up delay-2">
+            Unimos um <strong>Site Catálogo estilo E-commerce</strong> com um <strong>Funil Inteligente de Automações</strong> para recuperar carrinhos, cobrar carnês sem constrangimento e trazer clientes ausentes de volta.
+          </p>
+
+          <div class="cover-pillars fade-up delay-3">
+            <div class="pillar-chip">
+              <span class="chip-icon">🛍️</span>
+              <span>Site Catálogo + Sacola</span>
+            </div>
+            <div class="pillar-chip">
+              <span class="chip-icon">🔄</span>
+              <span>Funil de Conversão</span>
+            </div>
+            <div class="pillar-chip">
+              <span class="chip-icon">💬</span>
+              <span>Automação WhatsApp 24h</span>
+            </div>
+          </div>
+
+          <div class="cover-cta fade-up delay-4">
+            <button class="btn-primary" onclick="nextSlide()">
+              Começar Apresentação
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <span class="hint-text">Use as setas ← → do teclado para navegar</span>
+          </div>
+        </div>
+
+        <div class="cover-visual fade-up delay-2">
+          <div class="orbit-showcase">
+            <div class="orbit-ring"></div>
+            <div class="orbit-center">
+              <div class="wa-emblem">
+                <svg viewBox="0 0 32 32" width="38" height="38" fill="#FFFFFF">
+                  <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.95 18.23c-.29.82-1.7 1.56-2.36 1.66-.61.09-1.39.13-2.24-.14-.52-.17-1.19-.39-2.04-.76-3.59-1.55-5.93-5.18-6.11-5.42-.18-.24-1.46-1.94-1.46-3.7 0-1.76.92-2.63 1.25-2.99.33-.36.72-.45.96-.45.24 0 .48 0 .69.01.22.01.52-.08.81.62.29.71 1 2.45 1.09 2.63.09.18.15.39.03.63-.12.24-.18.39-.36.6-.18.21-.38.47-.54.63-.18.18-.37.38-.16.74.21.36.93 1.54 2 2.49 1.38 1.23 2.54 1.61 2.9 1.79.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.69.42.09.15.09.87-.2 1.69z"/>
+                </svg>
+              </div>
+              <span>Motor de Vendas</span>
+            </div>
+
+            <div class="float-card fc-1">
+              <span class="fc-badge green">+ Recuperação</span>
+              <strong>Carrinho Abandonado</strong>
+              <small>Lembrete automático em 15 min</small>
+            </div>
+            <div class="float-card fc-2">
+              <span class="fc-badge gold">Vitrine Digital</span>
+              <strong>Catálogo → WhatsApp</strong>
+              <small>Pedido montado em 3 cliques</small>
+            </div>
+            <div class="float-card fc-3">
+              <span class="fc-badge blue">Em Dia</span>
+              <strong>Cobrança de Carnê</strong>
+              <small>Avisos educados com PIX</small>
+            </div>
+            <div class="float-card fc-4">
+              <span class="fc-badge purple">Reativação</span>
+              <strong>Clientes Ausentes</strong>
+              <small>Convite VIP após 30/60 dias</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: ANTES VS DEPOIS ==================== -->
+    <section class="slide" data-title="2. O Problema vs. A Solução">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <span class="eyebrow">Diagnóstico &amp; Oportunidade</span>
+          <h2>Onde a loja perde dinheiro hoje — e como vamos resolver</h2>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="compare-card problem-card fade-up delay-1">
+            <div class="compare-head">
+              <span class="status-pill red">Sem Estrutura</span>
+              <h3>Atendimento Manual &amp; Vendas Perdidas</h3>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <span class="x-mark">✕</span>
+                <div>
+                  <strong>Cliente pergunta preço e some</strong>
+                  <p>Sem catálogo organizado, a vendedora gasta horas mandando foto por foto e o cliente esfria.</p>
+                </div>
+              </li>
+              <li>
+                <span class="x-mark">✕</span>
+                <div>
+                  <strong>Carrinhos e interesses esquecidos</strong>
+                  <p>Quem olhou uma peça e não fechou na hora dificilmente é lembrado depois.</p>
+                </div>
+              </li>
+              <li>
+                <span class="x-mark">✕</span>
+                <div>
+                  <strong>Cobrança de carnê desgastante</strong>
+                  <p>Cobrar manualmente gera atrasos, esquecimentos e clima desconfortável com a cliente.</p>
+                </div>
+              </li>
+              <li>
+                <span class="x-mark">✕</span>
+                <div>
+                  <strong>Base de clientes parada</strong>
+                  <p>Clientes que compraram há 2 ou 3 meses não recebem novidades nem motivos para voltar.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-arrow fade-up delay-2">
+            <div class="arrow-circle">→</div>
+          </div>
+
+          <div class="compare-card solution-card fade-up delay-3">
+            <div class="compare-head">
+              <span class="status-pill green">Com o Novo Sistema</span>
+              <h3>Máquina Organizada de Vendas &amp; Retenção</h3>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <span class="check-mark">✓</span>
+                <div>
+                  <strong>Catálogo estilo E-commerce 24h</strong>
+                  <p>A cliente escolhe modelo, cor e tamanho sozinha e envia o pedido pronto no WhatsApp.</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-mark">✓</span>
+                <div>
+                  <strong>Recuperação automática de carrinhos</strong>
+                  <p>O sistema chama a cliente no WhatsApp na hora certa, tira dúvidas e fecha a venda.</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-mark">✓</span>
+                <div>
+                  <strong>Carnê em dia com lembretes gentis</strong>
+                  <p>Avisos automáticos antes, no dia e após o vencimento com chave PIX pronta.</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-mark">✓</span>
+                <div>
+                  <strong>Reativação contínua no funil</strong>
+                  <p>Mensagens segmentadas trazem clientes ausentes de volta com lançamentos e cupons.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: SITE E-COMMERCE -> WHATSAPP ==================== -->
+    <section class="slide" data-title="3. Site Catálogo → WhatsApp">
+      <div class="slide-inner split-demo-layout">
+        <div class="demo-info">
+          <span class="eyebrow">Experiência de Compra</span>
+          <h2>Site estilo E-commerce com fechamento direto no WhatsApp</h2>
+          <p class="section-desc">
+            A cliente navega como em uma grande loja virtual, mas sem barreiras de cadastro longo ou abandono no checkout. Ao finalizar a sacola, o pedido chega mastigado no seu WhatsApp.
+          </p>
+
+          <div class="step-cards">
+            <div class="mini-step active-step" data-ecom-step="1">
+              <span class="step-num">01</span>
+              <div>
+                <strong>Escolhe a peça e tamanho</strong>
+                <p>Fotos, preço, descrição e grade (P, M, G) organizados por categoria.</p>
+              </div>
+            </div>
+            <div class="mini-step" data-ecom-step="2">
+              <span class="step-num">02</span>
+              <div>
+                <strong>Adiciona à Sacola</strong>
+                <p>Pode montar um look completo com várias peças antes de chamar.</p>
+              </div>
+            </div>
+            <div class="mini-step" data-ecom-step="3">
+              <span class="step-num">03</span>
+              <div>
+                <strong>1 Clique → Pedido pronto no WhatsApp</strong>
+                <p>A mensagem já vai preenchida com peças, tamanhos, valores e total.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-actions">
+            <button id="btn-replay-ecom" class="btn-secondary">
+              ↻ Simular Compra Automaticamente
+            </button>
+            <span class="interactive-tip">Ou clique nos botões do celular ao lado</span>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="phone-frame ecom-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="ecom-screen">
+              <!-- Estado 1: Vitrine -->
+              <div class="ecom-view active" id="ecom-view-store">
+                <div class="ecom-topbar">
+                  <span class="ecom-logo">ATELIER MODA</span>
+                  <button class="ecom-bag-btn" id="ecom-open-bag" title="Abrir Sacola">
+                    🛍️ <span id="ecom-bag-count">0</span>
+                  </button>
+                </div>
+                <div class="ecom-banner">
+                  <span>NOVA COLEÇÃO</span>
+                  <strong>Outono • Alfaiataria</strong>
+                </div>
+                <div class="ecom-products">
+                  <div class="ecom-card">
+                    <div class="ecom-img img-dress">
+                      <span class="tag-new">Destaque</span>
+                    </div>
+                    <div class="ecom-meta">
+                      <strong>Vestido Midi Linho</strong>
+                      <span class="price">R$ 249,90</span>
+                      <div class="size-pills">
+                        <span class="size-pill">P</span>
+                        <span class="size-pill selected">M</span>
+                        <span class="size-pill">G</span>
+                      </div>
+                      <button class="btn-add-bag" id="btn-add-dress">+ Adicionar à Sacola</button>
+                    </div>
+                  </div>
+
+                  <div class="ecom-card">
+                    <div class="ecom-img img-blazer"></div>
+                    <div class="ecom-meta">
+                      <strong>Blazer Classic Bege</strong>
+                      <span class="price">R$ 329,90</span>
+                      <div class="size-pills">
+                        <span class="size-pill selected">P</span>
+                        <span class="size-pill">M</span>
+                        <span class="size-pill">G</span>
+                      </div>
+                      <button class="btn-add-bag" id="btn-add-blazer">+ Adicionar à Sacola</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Estado 2: Sacola -->
+              <div class="ecom-view" id="ecom-view-bag">
+                <div class="ecom-topbar">
+                  <button class="ecom-back" id="ecom-back-store">← Voltar</button>
+                  <span class="ecom-logo">Sua Sacola</span>
+                  <span></span>
+                </div>
+                <div class="bag-items" id="bag-items-list">
+                  <!-- Preenchido via JS -->
+                </div>
+                <div class="bag-footer">
+                  <div class="bag-total-row">
+                    <span>Total estimado:</span>
+                    <strong id="bag-total-value">R$ 0,00</strong>
+                  </div>
+                  <button class="btn-wa-checkout" id="btn-go-wa">
+                    <span>Finalizar Pedido no WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Estado 3: WhatsApp com pedido pronto -->
+              <div class="ecom-view wa-view" id="ecom-view-wa">
+                <div class="wa-header">
+                  <button class="wa-back" id="ecom-back-bag">←</button>
+                  <div class="wa-avatar">AM</div>
+                  <div class="wa-contact">
+                    <strong>Atelier &amp; Moda</strong>
+                    <small>online agora</small>
+                  </div>
+                </div>
+                <div class="wa-chat-body" id="ecom-wa-chat">
+                  <div class="wa-system-pill">Pedido gerado pelo Site Catálogo</div>
+                  <div class="wa-bubble outgoing" id="ecom-wa-msg">
+                    Olá! Acabei de montar minha sacola no site:<br><br>
+                    🛍️ <strong>1x Vestido Midi Linho (Tam. M)</strong> — R$ 249,90<br>
+                    🛍️ <strong>1x Blazer Classic Bege (Tam. P)</strong> — R$ 329,90<br><br>
+                    💰 <strong>Total: R$ 579,80</strong><br>
+                    Como faço para pagar / reservar?
+                    <span class="wa-time">14:32 ✓✓</span>
+                  </div>
+                  <div class="wa-bubble incoming" id="ecom-wa-reply" style="display:none;">
+                    Oi, Camila! 💖 Recebemos seu pedido certinho! Posso confirmar a entrega ou prefere retirar na loja?
+                    <span class="wa-time">14:32</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: TRAJETO COMPLETO & FUNIL ==================== -->
+    <section class="slide" data-title="4. Funil & Trajeto do Cliente">
+      <div class="slide-inner">
+        <div class="slide-header-row">
+          <div>
+            <span class="eyebrow">Visão Completa do Fluxo</span>
+            <h2>O Trajeto do Cliente dentro do Funil Inteligente</h2>
+          </div>
+          <button id="btn-animate-journey" class="btn-secondary">
+            ▶ Animar Trajeto Completo
+          </button>
+        </div>
+
+        <div class="journey-board">
+          <!-- SVG de conexões animadas -->
+          <svg class="journey-svg" viewBox="0 0 1000 380" preserveAspectRatio="none">
+            <!-- Linha principal -->
+            <path id="path-main-1" class="flow-line" d="M 110 130 L 310 130" />
+            <path id="path-main-2" class="flow-line" d="M 310 130 L 530 130" />
+            <!-- Bifurcação Caminho A (Comprou) -->
+            <path id="path-buy" class="flow-line flow-green" d="M 530 130 C 610 130, 610 75, 700 75 L 880 75" />
+            <!-- Bifurcação Caminho B (Abandonou) -->
+            <path id="path-abandon" class="flow-line flow-gold" d="M 530 130 C 610 130, 610 235, 700 235" />
+            <!-- Retorno do abandono para compra -->
+            <path id="path-recover" class="flow-line flow-green dashed" d="M 760 195 C 760 150, 760 115, 760 105" />
+            <!-- Pós-venda / Carnê / Ausente -->
+            <path id="path-retain" class="flow-line flow-purple" d="M 880 115 C 930 180, 910 315, 760 320 L 310 320 C 170 320, 120 240, 120 170" />
+
+            <!-- Bolinha viajante animada -->
+            <circle id="journey-traveler" r="8" cx="110" cy="130" fill="#25D366" opacity="0">
+              <animate attributeName="r" values="7;10;7" dur="1.2s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+
+          <!-- Nós do Fluxo -->
+          <div class="j-node j-1 active-node" data-stage="1" style="left: 3%; top: 20%;">
+            <div class="j-icon">📱</div>
+            <strong>1. Atração</strong>
+            <small>Instagram, Anúncios ou Link da Bio</small>
+          </div>
+
+          <div class="j-node j-2" data-stage="2" style="left: 24%; top: 20%;">
+            <div class="j-icon">👗</div>
+            <strong>2. Site Catálogo</strong>
+            <small>Escolhe peças, cores e tamanhos</small>
+          </div>
+
+          <div class="j-node j-3" data-stage="3" style="left: 46%; top: 20%;">
+            <div class="j-icon">🛍️</div>
+            <strong>3. Sacola / Decisão</strong>
+            <small>Finaliza ou sai da página</small>
+          </div>
+
+          <div class="j-node j-4 node-green" data-stage="4" style="left: 69%; top: 6%;">
+            <div class="j-icon">💬</div>
+            <strong>4A. Compra no WhatsApp</strong>
+            <small>Pedido chega pronto para fechar</small>
+          </div>
+
+          <div class="j-node j-5 node-gold" data-stage="5" style="left: 64%; top: 53%;">
+            <div class="j-icon">⚡</div>
+            <strong>4B. Carrinho Abandonado</strong>
+            <small>Automação chama em 15m / 2h / 24h</small>
+          </div>
+
+          <div class="j-node j-6 node-purple" data-stage="6" style="left: 36%; top: 73%;">
+            <div class="j-icon">🔁</div>
+            <strong>5. Retenção Contínua</strong>
+            <small>Carnê em dia + Pós-venda + Recuperação de Ausentes</small>
+          </div>
+        </div>
+
+        <div class="journey-caption-bar" id="journey-caption">
+          <span class="caption-tag">Etapa 1</span>
+          <p><strong>Atração:</strong> A cliente vê uma peça no Instagram ou anúncio e clica no link direto para o seu Site Catálogo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: AUTOMAÇÃO CARRINHO ABANDONADO ==================== -->
+    <section class="slide" data-title="5. Automação: Carrinho Abandonado">
+      <div class="slide-inner split-demo-layout">
+        <div class="demo-info">
+          <span class="eyebrow">Automação 01 • Conversão</span>
+          <h2>Recuperação de Carrinho Abandonado</h2>
+          <p class="section-desc">
+            Quando a cliente coloca peças na sacola mas sai antes de enviar o pedido, o sistema inicia uma régua automática e humanizada no WhatsApp.
+          </p>
+
+          <div class="timeline-list" id="cart-timeline">
+            <div class="tl-item active" data-step="0">
+              <div class="tl-time">15 min</div>
+              <div class="tl-body">
+                <strong>Abordagem Acolhedora</strong>
+                <p>Lembra a peça exata e pergunta se houve dúvida de tamanho ou entrega.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="1">
+              <div class="tl-time">2 horas</div>
+              <div class="tl-body">
+                <strong>Gatilho de Escassez</strong>
+                <p>Avisa que restam poucas unidades da grade escolhida.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="2">
+              <div class="tl-time">24 horas</div>
+              <div class="tl-body">
+                <strong>Incentivo Final (Cupom)</strong>
+                <p>Oferece um benefício (ex: 10% OFF ou frete grátis) para fechar na hora.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-secondary replay-chat-btn" data-chat="cart">
+            ▶ Reproduzir Conversa de Exemplo
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="phone-frame wa-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen wa-view">
+              <div class="wa-header">
+                <div class="wa-avatar">AM</div>
+                <div class="wa-contact">
+                  <strong>Atelier &amp; Moda • Automático</strong>
+                  <small id="cart-status">online</small>
+                </div>
+              </div>
+              <div class="wa-chat-body" id="chat-cart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: AUTOMAÇÃO COBRANÇA DE CARNÊ ==================== -->
+    <section class="slide" data-title="6. Automação: Cobrança de Carnê">
+      <div class="slide-inner split-demo-layout">
+        <div class="demo-info">
+          <span class="eyebrow">Automação 02 • Financeiro</span>
+          <h2>Cobrança Inteligente de Carnê</h2>
+          <p class="section-desc">
+            Reduza a inadimplência sem desgastar sua equipe. O sistema envia lembretes educados com a chave PIX pronta para copiar e pagar em segundos.
+          </p>
+
+          <div class="timeline-list" id="carne-timeline">
+            <div class="tl-item active" data-step="0">
+              <div class="tl-time">-3 dias</div>
+              <div class="tl-body">
+                <strong>Lembrete Preventivo</strong>
+                <p>Avisa com antecedência que a parcela está próxima, evitando esquecimento.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="1">
+              <div class="tl-time">No Dia</div>
+              <div class="tl-body">
+                <strong>Facilidade no Vencimento</strong>
+                <p>Envia o valor exato da parcela + PIX Copia e Cola em um clique.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="2">
+              <div class="tl-time">+3 dias</div>
+              <div class="tl-body">
+                <strong>Acompanhamento Amigável</strong>
+                <p>Verifica se houve algum imprevisto e oferece segunda via ou link atualizado.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-secondary replay-chat-btn" data-chat="carne">
+            ▶ Reproduzir Conversa de Exemplo
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="phone-frame wa-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen wa-view">
+              <div class="wa-header">
+                <div class="wa-avatar">AM</div>
+                <div class="wa-contact">
+                  <strong>Atelier &amp; Moda • Financeiro</strong>
+                  <small id="carne-status">online</small>
+                </div>
+              </div>
+              <div class="wa-chat-body" id="chat-carne"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: AUTOMAÇÃO CLIENTES AUSENTES ==================== -->
+    <section class="slide" data-title="7. Recuperação de Clientes Ausentes">
+      <div class="slide-inner split-demo-layout">
+        <div class="demo-info">
+          <span class="eyebrow">Automação 03 • Retenção &amp; Recompra</span>
+          <h2>Recuperação de Clientes Ausentes</h2>
+          <p class="section-desc">
+            Vender para quem já conhece sua loja custa muito menos. O sistema monitora o tempo sem compras e reativa a cliente automaticamente com novidades.
+          </p>
+
+          <div class="timeline-list" id="winback-timeline">
+            <div class="tl-item active" data-step="0">
+              <div class="tl-time">7 dias</div>
+              <div class="tl-body">
+                <strong>Pós-venda Encantador</strong>
+                <p>Confirma se a peça serviu bem e pede feedback para fidelizar.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="1">
+              <div class="tl-time">45 dias</div>
+              <div class="tl-body">
+                <strong>Novidades Personalizadas</strong>
+                <p>Mostra lançamentos da coleção com link direto para o Site Catálogo.</p>
+              </div>
+            </div>
+            <div class="tl-item" data-step="2">
+              <div class="tl-time">90 dias</div>
+              <div class="tl-body">
+                <strong>Campanha "Saudades" + Mimo</strong>
+                <p>Cupom VIP exclusivo para trazer a cliente ausente de volta à loja.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-secondary replay-chat-btn" data-chat="winback">
+            ▶ Reproduzir Conversa de Exemplo
+          </button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="phone-frame wa-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen wa-view">
+              <div class="wa-header">
+                <div class="wa-avatar">AM</div>
+                <div class="wa-contact">
+                  <strong>Atelier &amp; Moda • VIP</strong>
+                  <small id="winback-status">online</small>
+                </div>
+              </div>
+              <div class="wa-chat-body" id="chat-winback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: BENEFÍCIOS & IMPACTO ==================== -->
+    <section class="slide" data-title="8. Resultados Esperados">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <span class="eyebrow">Impacto no Negócio</span>
+          <h2>O que a loja ganha logo nos primeiros dias</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card fade-up delay-1">
+            <div class="b-icon">⚡</div>
+            <h3>Atendimento 24/7</h3>
+            <p>A cliente pode escolher roupas às 23h de domingo, montar a sacola e já deixar o pedido pronto para fechar.</p>
+            <div class="b-metric">Zero vendas perdidas fora do horário</div>
+          </div>
+
+          <div class="benefit-card fade-up delay-2">
+            <div class="b-icon">📈</div>
+            <h3>Mais Conversão no Funil</h3>
+            <p>Quem abandona o carrinho ou para no meio do caminho recebe acompanhamento automático na hora certa.</p>
+            <div class="b-metric">Recuperação ativa de oportunidades</div>
+          </div>
+
+          <div class="benefit-card fade-up delay-3">
+            <div class="b-icon">💳</div>
+            <h3>Carnê Sempre em Dia</h3>
+            <p>Lembretes automáticos antes e no dia do vencimento diminuem esquecimentos e liberam a equipe.</p>
+            <div class="b-metric">Menos inadimplência, mais caixa</div>
+          </div>
+
+          <div class="benefit-card fade-up delay-4">
+            <div class="b-icon">💎</div>
+            <h3>Base Ativa &amp; Recompra</h3>
+            <p>Clientes antigos são lembrados com elegância sobre novas coleções e promoções exclusivas.</p>
+            <div class="b-metric">Aumento do ticket e frequência</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: PROPOSTA COMERCIAL (EDITÁVEL) ==================== -->
+    <section class="slide" data-title="9. Escopo & Investimento">
+      <div class="slide-inner">
+        <div class="slide-header-row">
+          <div>
+            <span class="eyebrow">Proposta Comercial</span>
+            <h2>Escopo do Projeto, Prazos &amp; Investimento</h2>
+          </div>
+          <span class="edit-badge">✎ Dica: clique nos valores/textos abaixo para editar antes de apresentar</span>
+        </div>
+
+        <div class="proposal-grid">
+          <div class="proposal-card scope-card">
+            <h3>O que está incluso na entrega</h3>
+            <ul class="scope-list">
+              <li>✓ <strong>Site Catálogo estilo E-commerce</strong> (responsivo para celular, categorias, variações de tamanho/cor e sacola)</li>
+              <li>✓ <strong>Checkout integrado ao WhatsApp</strong> com resumo automático do pedido</li>
+              <li>✓ <strong>Desenho e configuração do Funil de Vendas</strong></li>
+              <li>✓ <strong>Automação 1:</strong> Recuperação de Carrinho Abandonado</li>
+              <li>✓ <strong>Automação 2:</strong> Régua de Cobrança de Carnê</li>
+              <li>✓ <strong>Automação 3:</strong> Pós-venda &amp; Recuperação de Clientes Ausentes</li>
+              <li>✓ <strong>Treinamento da equipe</strong> + Suporte na ativação</li>
+            </ul>
+          </div>
+
+          <div class="proposal-right">
+            <div class="proposal-card price-card">
+              <div class="price-row">
+                <div>
+                  <span class="price-label">Implantação Completa (Setup Único)</span>
+                  <div class="price-value" contenteditable="true">R$ 2.500,00</div>
+                </div>
+                <div class="deadline-box">
+                  <span class="price-label">Prazo de Entrega</span>
+                  <strong contenteditable="true">15 dias úteis</strong>
+                </div>
+              </div>
+              <hr class="divider" />
+              <div class="price-row">
+                <div>
+                  <span class="price-label">Manutenção, Hospedagem &amp; Automações (Mensal)</span>
+                  <div class="price-subvalue" contenteditable="true">R$ 350,00 / mês</div>
+                </div>
+                <div>
+                  <span class="price-label">Condições</span>
+                  <strong contenteditable="true">50% entrada + 50% na entrega</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="proposal-card next-steps-card">
+              <h3>Próximos Passos para Começar</h3>
+              <div class="steps-inline">
+                <div class="step-pill"><span>1</span> Aprovação da Proposta</div>
+                <div class="step-pill"><span>2</span> Envio de Logo &amp; Peças</div>
+                <div class="step-pill"><span>3</span> Montagem &amp; Testes</div>
+                <div class="step-pill active-pill"><span>4</span> Loja no Ar 🚀</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé de Navegação -->
+  <footer class="bottom-nav">
+    <button id="btn-prev" class="nav-btn" aria-label="Slide anterior">
+      ← Anterior
+    </button>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="slide-counter" class="slide-counter">1 / 9</span>
+    </div>
+
+    <button id="btn-next" class="nav-btn nav-btn-primary" aria-label="Próximo slide">
+      Próximo →
+    </button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
